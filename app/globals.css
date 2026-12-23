@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+body { font-family: "Segoe UI", system-ui, sans-serif; color: #ffffff; }
+
+.page-shell {
+  min-height: 100vh;
+  padding: 1px 0;
+  overflow: hidden;
+  background: linear-gradient(-45deg, #0b1220, #0f2a43, #0b3b3a, #111c33);
+  background-size: 400% 400%;
+  animation: gradient-flow 14s ease infinite;
+}
+.container { width: min(100%, 936px); margin: 0 auto; padding: 18px 8px 40px; }
+.header { height: 48px; display: flex; justify-content: flex-end; align-items: flex-start; border-bottom: 1px solid #ffffff40; }
+.live-pill { display: inline-flex; align-items: center; justify-content: center; padding: 6px 15px; border-radius: 20px; background: #10b981; color: #fff; font-size: .9rem; font-weight: 700; animation: blink 1.4s ease-in-out infinite; }
+.batch-info { padding: 45px 0 38px; text-align: center; }
+.eyebrow { margin: 0 0 12px; color: #a5b4c8; font-size: 1.1rem; font-weight: 600; letter-spacing: .09em; }
+.batch-name { margin: 0 0 8px; font-size: 3rem; line-height: 1.12; font-weight: 750; animation: float 3s ease-in-out infinite; }
+.batch-time { margin: 0; color: #5eead4; font-size: 1.4rem; font-weight: 600; }
+.timer-card { padding: 16px; border: 1px solid #2dd4bf80; border-radius: 20px; background: #ffffff0d; text-align: center; box-shadow: 0 0 26px #2dd4bf99; animation: glow 3s ease-in-out infinite; }
+.timer-label { margin: 0 0 2px; color: #a5b4c8; font-size: .95rem; font-weight: 700; letter-spacing: .11em; }
+.timer { margin: 0; font-size: clamp(3rem, 13vw, 5.5rem); line-height: 1.2; font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: .025em; }
+.timer-units { margin: 3px 0 0; color: #a5b4c8; font-size: .95rem; }
+.progress-section { padding: 26px 0 24px; }
+.progress-heading { display: flex; justify-content: space-between; margin-bottom: 10px; color: #fff; font-size: 1rem; font-weight: 600; }
+.progress-track { height: 14px; overflow: hidden; border-radius: 999px; background: #00000066; }
+.progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #10b981, #2dd4bf, #38bdf8, #10b981); background-size: 200% 100%; transition: width .5s linear; animation: progress-flow 2s linear infinite; }
+.status-box { padding: 20px; border-radius: 16px; text-align: center; animation: status-scale 2s ease-in-out infinite; }
+.status-active { background: linear-gradient(90deg, #065f46, #0f766e); }
+.status-inactive { background: #1e293b; }
+.status-title { margin: 0 0 7px; font-size: 1.35rem; font-weight: 700; }
+.status-detail { margin: 0; color: #a5b4c8; font-size: 1rem; }
+
+@keyframes gradient-flow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .65; } }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 18px #2dd4bf99; } 50% { box-shadow: 0 0 34px #2dd4bf99; } }
+@keyframes progress-flow { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+@keyframes status-scale { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+
+@media (max-width: 480px) {
+  .container { padding-right: 16px; padding-left: 16px; }
+  .batch-info { padding-top: 38px; padding-bottom: 32px; }
+  .eyebrow { font-size: .95rem; }
+  .batch-name { font-size: 2.6rem; }
+  .batch-time { font-size: 1.2rem; }
+  .timer-card { padding: 18px 8px; }
+  .timer { letter-spacing: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
